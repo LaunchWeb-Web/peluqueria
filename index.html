@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE | Salón de Belleza y Estilo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #111111;
+            --bg-card: #1c1a19;
+            --accent-rose: #c9956c;
+            --accent-rose-hover: #b07e56;
+            --text-cream: #f5f0eb;
+            --text-muted: #a39c95;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --border-color: rgba(201, 149, 108, 0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shimmer: linear-gradient(90deg, transparent, rgba(201, 149, 108, 0.2), transparent);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-cream);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-title);
+            font-weight: 400;
+            color: var(--accent-rose);
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-cream);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .logo span { color: var(--accent-rose); font-style: italic; font-weight: 400; text-transform: lowercase; font-size: 1.5rem; }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: var(--accent-rose);
+            font-size: 1.8rem;
+            cursor: pointer;
+            min-height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 76px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 76px);
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 2rem;
+            transition: 0.3s ease-in-out;
+            gap: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .nav-links.active { left: 0; }
+
+        .nav-links a {
+            color: var(--text-cream);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .nav-links a:hover { color: var(--accent-rose); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 2.5rem;
+            min-height: 48px;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--shimmer);
+            transition: var(--transition);
+        }
+
+        .btn:hover::after { left: 100%; transition: 0.8s; }
+
+        .btn-rose {
+            background-color: var(--accent-rose);
+            color: var(--bg-dark);
+            font-weight: 700;
+        }
+
+        .btn-rose:hover { background-color: var(--accent-rose-hover); }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-rose);
+            border: 1px solid var(--accent-rose);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-rose);
+            color: var(--bg-dark);
+        }
+
+        /* Sections General */
+        section { padding: 6rem 1.5rem; }
+        .section-title { text-align: center; font-size: 2.8rem; margin-bottom: 1rem; color: var(--accent-rose); }
+        .section-subtitle { text-align: center; color: var(--text-cream); margin-bottom: 4rem; font-family: var(--font-body); font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; }
+
+        /* Hero */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            background: linear-gradient(rgba(17,17,17,0.6), rgba(17,17,17,0.9)), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: var(--text-cream);
+            letter-spacing: 2px;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: var(--accent-rose);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        /* Booking System */
+        #reservas { background-color: var(--bg-card); }
+        
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-dark);
+            padding: 3rem 2rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Subtle corner accents */
+        .booking-container::before, .booking-container::after {
+            content: ''; position: absolute; width: 30px; height: 30px; border: 1px solid var(--accent-rose);
+        }
+        .booking-container::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .booking-container::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        .form-grid { display: grid; gap: 1.5rem; }
+
+        .form-group label {
+            display: block; margin-bottom: 0.5rem; font-family: var(--font-body);
+            color: var(--text-cream); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%; min-height: 48px; padding: 0 1rem;
+            background-color: transparent; border: 1px solid var(--border-color);
+            color: var(--text-cream); font-family: var(--font-body); font-size: 1rem;
+            transition: var(--transition); border-radius: 0;
+        }
+        
+        .form-control:focus { outline: none; border-color: var(--accent-rose); background: rgba(201, 149, 108, 0.05); }
+        
+        /* Dark mode date picker overrides */
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(1) hue-rotate(330deg) saturate(3); cursor: pointer; }
+
+        .time-slots {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1rem;
+        }
+
+        .time-slot {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 0.8rem 0; text-align: center; cursor: pointer; transition: var(--transition);
+            font-size: 0.9rem; min-height: 48px; display: flex; align-items: center; justify-content: center;
+        }
+
+        .time-slot.active { background: var(--accent-rose); color: var(--bg-dark); border-color: var(--accent-rose); font-weight: 700; }
+        .time-slot:hover:not(.active) { border-color: var(--accent-rose); color: var(--text-cream); }
+        
+        #booking-success { display: none; text-align: center; padding: 2rem 0; }
+        #booking-success i { font-size: 4rem; color: var(--accent-rose); margin-bottom: 1rem; }
+
+        /* Services & Pricing */
+        .menu-grid { display: grid; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+        .menu-category h3 { font-size: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 2rem; }
+        
+        .service-item { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; position: relative; }
+        .service-info { flex: 1; padding-right: 1rem; }
+        .service-name { font-family: var(--font-title); font-size: 1.3rem; color: var(--text-cream); }
+        .service-desc { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.2rem; }
+        
+        /* Dotted leader for price */
+        .service-item::before {
+            content: ''; position: absolute; bottom: 6px; left: 0; width: 100%;
+            border-bottom: 1px dotted var(--border-color); z-index: -1;
+        }
+        
+        .service-price { font-family: var(--font-body); font-size: 1.2rem; color: var(--accent-rose); background: var(--bg-dark); padding-left: 0.5rem; font-weight: 700; }
+
+        /* Stylists Team */
+        #equipo { background-color: var(--bg-card); }
+        .team-grid { display: grid; gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        
+        .stylist-card {
+            text-align: center; transition: var(--transition); padding: 1rem;
+        }
+        .stylist-card:hover { transform: translateY(-10px); }
+        
+        .stylist-img {
+            width: 100%; aspect-ratio: 3/4; object-fit: cover; margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stylist-name { font-size: 1.8rem; margin-bottom: 0.2rem; }
+        .stylist-spec { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+        .stylist-social { color: var(--accent-rose); font-size: 1.2rem; margin-bottom: 1.5rem; display: inline-block; min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }
+
+        /* Gallery */
+        .gallery-filters { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .filter-btn {
+            background: none; border: none; color: var(--text-muted); font-family: var(--font-body); text-transform: uppercase;
+            letter-spacing: 1px; font-size: 0.9rem; cursor: pointer; min-height: 48px; padding: 0 1rem; transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover { color: var(--accent-rose); border-bottom: 1px solid var(--accent-rose); }
+        
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .gallery-item { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 4/5; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; filter: grayscale(20%); }
+        .gallery-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+        
+        .gallery-overlay {
+            position: absolute; inset: 0; background: rgba(17,17,17,0.7); display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: var(--accent-rose); font-size: 2rem; }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(17,17,17,0.98); z-index: 2000;
+            display: flex; align-items: center; justify-content: center; padding: 2rem;
+            opacity: 0; pointer-events: none; transition: var(--transition);
+        }
+        .lightbox.active { opacity: 1; pointer-events: all; }
+        .lightbox img { max-width: 100%; max-height: 85vh; border: 1px solid var(--accent-rose); }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 20px; color: var(--text-cream); font-size: 2rem;
+            cursor: pointer; background: none; border: none; min-height: 48px; min-width: 48px; transition: 0.3s;
+        }
+        .lightbox-close:hover { color: var(--accent-rose); }
+
+        /* Products */
+        #productos { background-color: var(--bg-card); }
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        
+        .product-card { text-align: center; border: 1px solid var(--border-color); padding: 2rem 1rem; transition: var(--transition); }
+        .product-card:hover { border-color: var(--accent-rose); background: var(--bg-dark); }
+        .product-img { width: 150px; height: 200px; object-fit: contain; margin: 0 auto 1.5rem auto; }
+        .product-brand { color: var(--accent-rose); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .product-name { font-family: var(--font-title); font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .product-price { font-size: 1.1rem; color: var(--text-cream); margin-bottom: 1.5rem; }
+
+        /* Loyalty Program */
+        .loyalty-container {
+            border: 1px solid var(--accent-rose); padding: 4rem 2rem; text-align: center; max-width: 900px; margin: 0 auto;
+            background: linear-gradient(135deg, rgba(201,149,108,0.05) 0%, rgba(17,17,17,0) 100%);
+        }
+        
+        .tiers-grid { display: grid; gap: 2rem; margin: 3rem 0; }
+        .tier-card { padding: 2rem; border-right: 1px solid var(--border-color); }
+        .tier-card:last-child { border-right: none; }
+        .tier-icon { font-size: 2.5rem; color: var(--accent-rose); margin-bottom: 1rem; }
+        .tier-name { font-family: var(--font-title); font-size: 1.5rem; margin-bottom: 1rem; }
+        .tier-desc { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Testimonials */
+        #testimonios { background-color: var(--bg-card); }
+        .testimonials-grid { display: grid; gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .testi-card { padding: 2.5rem; background: var(--bg-dark); border: 1px solid var(--border-color); }
+        .testi-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .testi-img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+        .testi-name { font-family: var(--font-title); font-size: 1.2rem; color: var(--accent-rose); }
+        .stars { color: var(--accent-rose); font-size: 0.9rem; margin-top: 0.2rem; }
+        .testi-quote { font-style: italic; color: var(--text-muted); font-size: 1rem; line-height: 1.8; }
+
+        /* Contact */
+        .contact-grid { display: grid; gap: 4rem; max-width: 1200px; margin: 0 auto; }
+        .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1.5rem; }
+        .contact-item i { color: var(--accent-rose); font-size: 1.5rem; margin-top: 5px; }
+        .contact-item h4 { font-family: var(--font-body); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-cream); }
+        .contact-item p { color: var(--text-muted); }
+        
+        .map-container { height: 400px; filter: grayscale(100%) invert(100%) contrast(80%); border: 1px solid var(--border-color); }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border-color); padding: 3rem 1.5rem; text-align: center; }
+        .footer-social { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; }
+        .footer-social a { color: var(--text-muted); font-size: 1.2rem; min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }
+        .footer-social a:hover { color: var(--accent-rose); }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Reveal Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Media Queries */
+        @media (min-width: 768px) {
+            .hero-title { font-size: 5rem; }
+            .hero-btns { flex-direction: row; max-width: none; justify-content: center; }
+            .form-grid { grid-template-columns: 1fr 1fr; }
+            .form-group.full-width { grid-column: 1 / -1; }
+            .time-slots { grid-template-columns: repeat(4, 1fr); }
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+            .team-grid { grid-template-columns: repeat(3, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .products-grid { grid-template-columns: repeat(4, 1fr); }
+            .tiers-grid { grid-template-columns: repeat(3, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (min-width: 1024px) {
+            section { padding: 8rem 5rem; }
+            nav { padding: 1.5rem 5rem; }
+            .menu-btn { display: none; }
+            .nav-links { position: static; flex-direction: row; height: auto; width: auto; background: none; padding-top: 0; }
+            .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#home" class="logo">LUMIÈRE<span>.</span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menú">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-item">Inicio</a>
+            <a href="#servicios" class="nav-item">Servicios</a>
+            <a href="#equipo" class="nav-item">Staff</a>
+            <a href="#galeria" class="nav-item">Inspiración</a>
+            <a href="#reservas" class="btn btn-outline" style="min-height:40px; margin-left: 1rem; padding: 0 1.5rem;">Reserva Online</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home">
+        <h1 class="hero-title reveal">Tu mejor versión<br>empieza aquí</h1>
+        <p class="hero-tagline reveal">Arte, estilo y sofisticación en cada detalle.</p>
+        <div class="hero-btns reveal">
+            <a href="#reservas" class="btn btn-rose">Reservar Turno</a>
+            <a href="#servicios" class="btn btn-outline">Ver Servicios</a>
+        </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="reservas">
+        <h2 class="section-title reveal">Reserva tu Experiencia</h2>
+        <p class="section-subtitle reveal">Agenda tu momento de transformación</p>
+
+        <div class="booking-container reveal">
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" class="form-control" required placeholder="Ej: Valentina Ruiz">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" class="form-control" required placeholder="+54 9 11...">
+                    </div>
+                    <div class="form-group">
+                        <label>Servicio Deseado</label>
+                        <select class="form-control" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="corte">Corte y Brushing</option>
+                            <option value="color">Coloración / Balayage</option>
+                            <option value="tratamiento">Tratamiento Capilar</option>
+                            <option value="peinado">Peinado de Fiesta / Novia</option>
+                            <option value="alisado">Alisado / Keratina</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Profesional Preferido</label>
+                        <select class="form-control" required>
+                            <option value="indiferente">Cualquiera disponible</option>
+                            <option value="camila">Camila (Colorista Master)</option>
+                            <option value="martin">Martín (Estilista Senior)</option>
+                            <option value="sofia">Sofía (Tratamientos)</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Seleccionar Fecha</label>
+                        <input type="date" class="form-control" required id="datePicker">
+                    </div>
+                    
+                    <div class="form-group full-width" id="timeSlotsContainer" style="display:none;">
+                        <label>Horarios Disponibles</label>
+                        <div class="time-slots" id="timeSlots">
+                            <!-- JS Generated -->
+                        </div>
+                        <input type="hidden" id="selectedTime" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Peticiones Especiales (Opcional)</label>
+                        <textarea class="form-control" placeholder="Alguna alergia a productos, tipo de cabello..." style="min-height: 100px; padding-top: 1rem;"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-rose" style="width: 100%; margin-top: 2rem;">Confirmar Cita</button>
+            </form>
+
+            <div id="booking-success">
+                <i class="far fa-check-circle"></i>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Cita Confirmada</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Hemos enviado los detalles a tu número de WhatsApp. ¡Te esperamos!</p>
+                <button onclick="resetForm()" class="btn btn-outline">Nueva Reserva</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Pricing -->
+    <section id="servicios">
+        <h2 class="section-title reveal">Menú de Servicios</h2>
+        <p class="section-subtitle reveal">Nuestros tratamientos de autor</p>
+
+        <div class="menu-grid">
+            <div class="menu-category reveal">
+                <h3>Cortes & Styling</h3>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Corte de Autor Dama</div>
+                        <div class="service-desc">Incluye lavado, diagnóstico capilar y brushing (60 min).</div>
+                    </div>
+                    <div class="service-price">$12.000</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Corte Caballero</div>
+                        <div class="service-desc">Tijera o máquina, lavado y perfilado (45 min).</div>
+                    </div>
+                    <div class="service-price">$8.500</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Peinado de Fiesta</div>
+                        <div class="service-desc">Ondas, recogidos y estilismo duradero (60 min).</div>
+                    </div>
+                    <div class="service-price">$18.000</div>
+                </div>
+            </div>
+
+            <div class="menu-category reveal">
+                <h3>Color & Iluminación</h3>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Coloración Raíz</div>
+                        <div class="service-desc">Tintura premium sin amoníaco (90 min).</div>
+                    </div>
+                    <div class="service-price">$15.000</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Balayage / Babylights</div>
+                        <div class="service-desc">Técnica de aclarado personalizado + matiz (180 min).</div>
+                    </div>
+                    <div class="service-price">$45.000</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Decoloración Global</div>
+                        <div class="service-desc">Extracción de pigmento + plex protector (240 min).</div>
+                    </div>
+                    <div class="service-price">$55.000</div>
+                </div>
+            </div>
+
+            <div class="menu-category reveal">
+                <h3>Tratamientos</h3>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Hidratación Profunda</div>
+                        <div class="service-desc">Mascarilla intensiva con vapor ozono (45 min).</div>
+                    </div>
+                    <div class="service-price">$14.000</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Botox Capilar</div>
+                        <div class="service-desc">Relleno de fibra, elimina frizz y da brillo extremo (90 min).</div>
+                    </div>
+                    <div class="service-price">$22.000</div>
+                </div>
+            </div>
+
+            <div class="menu-category reveal">
+                <h3>Texturas</h3>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Alisado Láser</div>
+                        <div class="service-desc">Lacio perfecto, libre de formol, dura 6 meses (120 min).</div>
+                    </div>
+                    <div class="service-price">$38.000</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-info">
+                        <div class="service-name">Permanente Orgánica</div>
+                        <div class="service-desc">Ondas definidas y naturales cuidando la fibra (120 min).</div>
+                    </div>
+                    <div class="service-price">$30.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stylists Team -->
+    <section id="equipo">
+        <h2 class="section-title reveal">Nuestro Equipo</h2>
+        <p class="section-subtitle reveal">Los creadores detrás de tu estilo</p>
+
+        <div class="team-grid">
+            <div class="stylist-card reveal">
+                <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?q=80&w=400&auto=format&fit=crop" alt="Camila" class="stylist-img">
+                <h3 class="stylist-name">Camila Blanc</h3>
+                <div class="stylist-spec">Colorista Master • 10 Años Exp.</div>
+                <a href="#" class="stylist-social"><i class="fab fa-instagram"></i></a><br>
+                <a href="#reservas" class="btn btn-outline" style="width: 100%;">Reservar con Camila</a>
+            </div>
+            <div class="stylist-card reveal">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop" alt="Martín" class="stylist-img">
+                <h3 class="stylist-name">Martín Russo</h3>
+                <div class="stylist-spec">Estilista Senior • 8 Años Exp.</div>
+                <a href="#" class="stylist-social"><i class="fab fa-instagram"></i></a><br>
+                <a href="#reservas" class="btn btn-outline" style="width: 100%;">Reservar con Martín</a>
+            </div>
+            <div class="stylist-card reveal">
+                <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=400&auto=format&fit=crop" alt="Sofía" class="stylist-img">
+                <h3 class="stylist-name">Sofía Vega</h3>
+                <div class="stylist-spec">Especialista en Cuidados • 5 Años Exp.</div>
+                <a href="#" class="stylist-social"><i class="fab fa-instagram"></i></a><br>
+                <a href="#reservas" class="btn btn-outline" style="width: 100%;">Reservar con Sofía</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="galeria">
+        <h2 class="section-title reveal">Inspiración</h2>
+        <p class="section-subtitle reveal">Descubre nuestro portfolio de transformaciones</p>
+
+        <div class="gallery-filters reveal">
+            <button class="filter-btn active" data-filter="all">Todo</button>
+            <button class="filter-btn" data-filter="cortes">Cortes</button>
+            <button class="filter-btn" data-filter="color">Coloración</button>
+            <button class="filter-btn" data-filter="peinados">Peinados</button>
+        </div>
+
+        <div class="gallery-grid reveal">
+            <div class="gallery-item" data-category="color" onclick="openLightbox('https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=80&w=1200&auto=format&fit=crop')">
+                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=80&w=400&auto=format&fit=crop" alt="Balayage Rubio">
+                <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="gallery-item" data-category="cortes" onclick="openLightbox('https://images.unsplash.com/photo-1595476108010-b4d1f10d5e43?q=80&w=1200&auto=format&fit=crop')">
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f10d5e43?q=80&w=400&auto=format&fit=crop" alt="Corte Bob">
+                <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="gallery-item" data-category="peinados" onclick="openLightbox('https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1200&auto=format&fit=crop')">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=400&auto=format&fit=crop" alt="Peinado Novia">
+                <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="gallery-item" data-category="color" onclick="openLightbox('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=1200&auto=format&fit=crop')">
+                <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=400&auto=format&fit=crop" alt="Cobrizo intenso">
+                <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="gallery-item" data-category="cortes" onclick="openLightbox('https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?q=80&w=1200&auto=format&fit=crop')">
+                <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?q=80&w=400&auto=format&fit=crop" alt="Corte Hombre">
+                <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="gallery-item" data-category="peinados" onclick="openLightbox('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop')">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=400&auto=format&fit=crop" alt="Ondas">
+                <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <img id="lightbox-img" src="" alt="Ampliada">
+    </div>
+
+    <!-- Products -->
+    <section id="productos">
+        <h2 class="section-title reveal">Boutique Capilar</h2>
+        <p class="section-subtitle reveal">Las líneas que utilizamos y recomendamos</p>
+
+        <div class="products-grid reveal">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400&auto=format&fit=crop" alt="Kerastase" class="product-img">
+                <div class="product-brand">Kérastase</div>
+                <h4 class="product-name">Bain Elixir Ultime</h4>
+                <div class="product-price">$35.000</div>
+                <a href="https://wa.me/549110000000" class="btn btn-outline" style="width:100%; min-height: 40px;">Comprar</a>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=400&auto=format&fit=crop" alt="Olaplex" class="product-img">
+                <div class="product-brand">Olaplex</div>
+                <h4 class="product-name">Hair Perfector N°3</h4>
+                <div class="product-price">$28.000</div>
+                <a href="https://wa.me/549110000000" class="btn btn-outline" style="width:100%; min-height: 40px;">Comprar</a>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=400&auto=format&fit=crop" alt="Moroccanoil" class="product-img">
+                <div class="product-brand">Moroccanoil</div>
+                <h4 class="product-name">Treatment Oil 100ml</h4>
+                <div class="product-price">$42.000</div>
+                <a href="https://wa.me/549110000000" class="btn btn-outline" style="width:100%; min-height: 40px;">Comprar</a>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1598440947619-2ce659842f1b?q=80&w=400&auto=format&fit=crop" alt="Redken" class="product-img">
+                <div class="product-brand">Redken</div>
+                <h4 class="product-name">Acidic Bonding Concentrate</h4>
+                <div class="product-price">$30.000</div>
+                <a href="https://wa.me/549110000000" class="btn btn-outline" style="width:100%; min-height: 40px;">Comprar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty Program -->
+    <section id="fidelidad">
+        <div class="loyalty-container reveal">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Club Lumière</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2rem;">Unite a nuestro programa de recompensas. Acumulá puntos con cada visita y canjealos por servicios exclusivos y productos de lujo.</p>
+            
+            <div class="tiers-grid">
+                <div class="tier-card">
+                    <i class="fas fa-medal tier-icon" style="color: #cd7f32;"></i>
+                    <h3 class="tier-name">Bronce</h3>
+                    <p class="tier-desc">Obtienes 1 punto por cada $100. Acceso a promos exclusivas mensuales.</p>
+                </div>
+                <div class="tier-card">
+                    <i class="fas fa-medal tier-icon" style="color: #c0c0c0;"></i>
+                    <h3 class="tier-name">Plata</h3>
+                    <p class="tier-desc">Obtienes 1.5 puntos. Baño de crema de cortesía el mes de tu cumpleaños.</p>
+                </div>
+                <div class="tier-card">
+                    <i class="fas fa-medal tier-icon" style="color: #ffd700;"></i>
+                    <h3 class="tier-name">Oro</h3>
+                    <p class="tier-desc">Obtienes 2 puntos. Prioridad en agenda y 10% OFF en todos los productos.</p>
+                </div>
+            </div>
+
+            <button class="btn btn-rose">Unirme al Club</button>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonios">
+        <h2 class="section-title reveal">Historias de Transformación</h2>
+        <p class="section-subtitle reveal">Lo que nuestras clientas dicen</p>
+
+        <div class="testimonials-grid reveal">
+            <div class="testi-card">
+                <div class="testi-header">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Cliente" class="testi-img">
+                    <div>
+                        <div class="testi-name">Martina L.</div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p class="testi-quote">"Llegué con el pelo destrozado por decoloraciones anteriores. Camila me hizo un diagnóstico sincero y con el tratamiento de Olaplex y un balayage sutil, mi pelo revivió. El salón es un sueño y la atención inmejorable."</p>
+            </div>
+            <div class="testi-card">
+                <div class="testi-header">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop" alt="Cliente" class="testi-img">
+                    <div>
+                        <div class="testi-name">Elena G.</div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p class="testi-quote">"Hace años que Martín es el único que toca mis rulos. Entiende a la perfección lo que necesito y siempre salgo sintiéndome renovada. Además, el cafecito que te sirven es un mil."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto">
+        <div class="contact-grid reveal">
+            <div class="contact-info">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Te esperamos</h2>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Ubicación Exclusiva</h4>
+                        <p>Av. Alvear 1890, Recoleta<br>Buenos Aires, Argentina</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h4>Reservas e Información</h4>
+                        <p>Fijo: (011) 4800-2222<br>WhatsApp: +54 9 11 0000 0000</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="far fa-clock"></i>
+                    <div>
+                        <h4>Horarios de Atención</h4>
+                        <p>Lunes a Viernes: 10:00 a 20:00 hs<br>Sábados: 09:00 a 18:00 hs<br>Domingos: Cerrado</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.4258810223743!2d-58.3917897!3d-34.5933604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccab4dc66db89%3A0xc34ccce902722b51!2sAv.%20Alvear%201890%2C%20C1129%20CABA!5e0!3m2!1ses!2sar!4v1683090000000!5m2!1ses!2sar" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo" style="font-size: 1.5rem; margin-bottom: 2rem;">LUMIÈRE<span>.</span></div>
+        <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 Lumière Salón de Belleza. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5491100000000" target="_blank" class="whatsapp-float" aria-label="Contacto WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Scroll Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // Booking Logic (Date picker triggers time slots)
+        const datePicker = document.getElementById('datePicker');
+        const timeSlotsContainer = document.getElementById('timeSlotsContainer');
+        const timeSlots = document.getElementById('timeSlots');
+        const selectedTimeInput = document.getElementById('selectedTime');
+
+        datePicker.addEventListener('change', (e) => {
+            if(e.target.value) {
+                timeSlotsContainer.style.display = 'block';
+                // Simulate available slots
+                const slots = ['10:00', '11:30', '14:00', '15:30', '17:00', '18:30'];
+                timeSlots.innerHTML = slots.map(t => `<div class="time-slot" onclick="selectTime(this, '${t}')">${t}</div>`).join('');
+                selectedTimeInput.value = ''; // Reset
+            } else {
+                timeSlotsContainer.style.display = 'none';
+            }
+        });
+
+        function selectTime(el, time) {
+            document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            selectedTimeInput.value = time;
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            if(!selectedTimeInput.value) {
+                alert("Por favor, selecciona un horario disponible.");
+                return;
+            }
+            
+            const form = document.getElementById('bookingForm');
+            const success = document.getElementById('booking-success');
+            const btn = form.querySelector('button[type="submit"]');
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                form.style.display = 'none';
+                success.style.display = 'block';
+                btn.innerHTML = 'Confirmar Cita';
+                btn.disabled = false;
+            }, 1000);
+        }
+
+        function resetForm() {
+            document.getElementById('bookingForm').reset();
+            document.getElementById('booking-success').style.display = 'none';
+            document.getElementById('bookingForm').style.display = 'block';
+            timeSlotsContainer.style.display = 'none';
+            selectedTimeInput.value = '';
+        }
+
+        // Gallery Filters
+        const filterBtns = document.querySelectorAll('.gallery-filters .filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    item.style.display = 'none';
+                    if(filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    }
+                });
+            });
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) closeLightbox();
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                
+                if(target) {
+                    const headerOffset = 76;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      
+                    window.scrollTo({
+                         top: offsetPosition,
+                         behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
